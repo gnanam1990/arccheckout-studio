@@ -20,14 +20,23 @@
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install --with-deps",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:generate": "drizzle-kit generate",
+    "db:check": "drizzle-kit check",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/server/scripts/seed.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
     "geist": "^1.7.2",
     "lucide-react": "^1.24.0",
     "next": "15.5.20",
+    "postgres": "^3.4.9",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.6",
@@ -37,14 +46,17 @@
     "@testing-library/react": "16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "22.10.0",
+    "@types/pg": "^8.20.0",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
     "@vitejs/plugin-react": "4.6.0",
+    "drizzle-kit": "^0.31.10",
     "eslint": "9.30.0",
     "eslint-config-next": "15.5.20",
     "jsdom": "26.1.0",
     "prettier": "3.6.2",
     "tailwindcss": "4.1.11",
+    "tsx": "^4.23.0",
     "typescript": "5.8.3",
     "vitest": "3.2.4"
   }

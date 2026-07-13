@@ -6,21 +6,24 @@ ArcCheckout Studio is an open-source merchant checkout platform for defining
 products and prices, generating hosted checkout pages, and creating Arc USDC
 payment sessions.
 
-> **Status:** This project is in early development. The current repository
-> ships only a minimal landing page. Product management, checkout sessions,
-> and Arc payment integration are planned for future milestones — see the
+> **Status:** This project is in early development. The repository ships a
+> merchant UI (dashboard, products, checkouts, payments, webhooks, settings)
+> and a PostgreSQL data foundation (merchants, products, prices, checkout
+> sessions) with Drizzle ORM. Arc payment execution, wallet logic, webhook
+> delivery, and refunds are deliberately deferred — see the
 > [Roadmap](./ROADMAP.md).
 
 ## What this project is (and is not)
 
-This repository currently contains a minimal Next.js landing page and a
-production-ready tooling baseline. It deliberately does **not** include:
+This repository contains a Next.js merchant UI and a PostgreSQL data
+foundation with repositories and audit logging. It deliberately does **not**
+include:
 
 - Wallet connection logic
-- A PostgreSQL database
-- Product or checkout-session functionality
-- Arc payment-session creation logic
-- Any dashboard or merchant UI beyond the landing page
+- Arc RPC integration
+- Hosted checkout payment execution
+- Webhook delivery logic
+- Refund execution logic
 
 Arc branding, logos, and artwork are not included or reproduced here.
 "ArcCheckout Studio" is an independent, community project and is not affiliated
@@ -46,6 +49,7 @@ yet implemented.
 
 - Node.js `>= 22`
 - pnpm `>= 10` (this repo pins `pnpm@11.10.0` via `packageManager`)
+- PostgreSQL `>= 14` for the database layer
 
 ## Getting started
 
@@ -53,17 +57,56 @@ yet implemented.
 # install dependencies
 pnpm install
 
+# copy environment variables and point DATABASE_URL at your Postgres instance
+cp .env.example .env
+
+# create the database and apply migrations
+pnpm db:generate   # generate the SQL migration from the Drizzle schema
+pnpm db:migrate    # apply pending migrations to the database
+pnpm db:seed       # load demo data (1 merchant, 2 members, 5 products, 7 prices, 6 checkout sessions)
+
 # start the dev server
 pnpm dev
 ```
 
 Then open <http://localhost:3000>.
 
-Copy `.env.example` to `.env.local` if you want to override defaults:
+### Database setup
+
+The backend uses PostgreSQL with [Drizzle ORM](https://orm.drizzle.team). All
+money is stored as integer base units in `bigint` columns — floating point is
+never used for settlement. Public checkout tokens are random and unique; only
+their SHA-256 hash is stored.
+
+A quick local Postgres instance via Docker:
 
 ```bash
-cp .env.example .env.local
+docker run --name arccheckout-postgres -e POSTGRES_USER=arccheckout \
+  -e POSTGRES_PASSWORD=arccheckout -e POSTGRES_DB=arccheckout \
+  -p 5432:5432 -d postgres:16
+
+# create the dedicated test database
+docker exec arccheckout-postgres psql -U arccheckout -d postgres \
+  -c "CREATE DATABASE arccheckout_test;"
 ```
+
+`.env` should look like:
+
+```env
+DATABASE_URL="postgresql://arccheckout:arccheckout@localhost:5432/arccheckout"
+DATABASE_URL_TEST="postgresql://arccheckout:arccheckout@localhost:5432/arccheckout_test"
+ARC_NETWORK="testnet"
+```
+
+### Database scripts
+
+| Script             | Description                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| `pnpm db:generate` | Generate a SQL migration from the current Drizzle schema        |
+| `pnpm db:check`    | Detect schema drift between the schema and existing migrations  |
+| `pnpm db:migrate`  | Apply pending migrations to the database                        |
+| `pnpm db:seed`     | Load demo data (merchants, products, prices, checkout sessions) |
+| `pnpm db:studio`   | Open Drizzle Studio to browse the database                      |
 
 ## Scripts
 
@@ -74,10 +117,15 @@ cp .env.example .env.local
 | `pnpm start`        | Run the production build                 |
 | `pnpm lint`         | Run ESLint                               |
 | `pnpm typecheck`    | Type-check with `tsc --noEmit`           |
-| `pnpm test`         | Run unit tests (Vitest)                  |
+| `pnpm test`         | Run unit + integration tests (Vitest)    |
 | `pnpm test:e2e`     | Run end-to-end tests (Playwright)        |
 | `pnpm format`       | Format the codebase with Prettier        |
 | `pnpm format:check` | Check formatting without writing changes |
+
+The Vitest suite includes repository integration tests that hit a real Postgres
+database. The `DATABASE_URL_TEST` database is migrated automatically by the
+test global setup; each test truncates all tables for isolation. Run `pnpm test`
+once `DATABASE_URL_TEST` points at an empty database.
 
 ## Contributing
 
