@@ -1,5 +1,5 @@
 {
-  "id": "e6d2f339-6b69-4286-ac8a-a5b3399a2f33",
+  "id": "c16b6187-9c58-4e11-92a6-9251647852e2",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -88,8 +88,12 @@
           "name": "business_profile_merchant_id_merchant_id_fk",
           "tableFrom": "business_profile",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -221,8 +225,12 @@
           "name": "merchant_member_merchant_id_merchant_id_fk",
           "tableFrom": "merchant_member",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -317,8 +325,8 @@
         }
       },
       "indexes": {
-        "price_active_product_currency_amount_unique": {
-          "name": "price_active_product_currency_amount_unique",
+        "price_active_product_currency_token_amount_unique": {
+          "name": "price_active_product_currency_token_amount_unique",
           "columns": [
             {
               "expression": "product_id",
@@ -328,6 +336,12 @@
             },
             {
               "expression": "currency",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "token_symbol",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -366,8 +380,12 @@
           "name": "price_merchant_id_merchant_id_fk",
           "tableFrom": "price",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -375,8 +393,12 @@
           "name": "price_product_id_product_id_fk",
           "tableFrom": "price",
           "tableTo": "product",
-          "columnsFrom": ["product_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -498,8 +520,12 @@
           "name": "product_merchant_id_merchant_id_fk",
           "tableFrom": "product",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -589,8 +615,12 @@
           "name": "customer_merchant_id_merchant_id_fk",
           "tableFrom": "customer",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -675,8 +705,12 @@
           "name": "checkout_line_item_checkout_session_id_checkout_session_id_fk",
           "tableFrom": "checkout_line_item",
           "tableTo": "checkout_session",
-          "columnsFrom": ["checkout_session_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "checkout_session_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -684,8 +718,12 @@
           "name": "checkout_line_item_price_id_price_id_fk",
           "tableFrom": "checkout_line_item",
           "tableTo": "price",
-          "columnsFrom": ["price_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "price_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -882,8 +920,12 @@
           "name": "checkout_session_merchant_id_merchant_id_fk",
           "tableFrom": "checkout_session",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -891,8 +933,12 @@
           "name": "checkout_session_customer_id_customer_id_fk",
           "tableFrom": "checkout_session",
           "tableTo": "customer",
-          "columnsFrom": ["customer_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "customer_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -902,7 +948,9 @@
         "checkout_session_public_token_hash_unique": {
           "name": "checkout_session_public_token_hash_unique",
           "nullsNotDistinct": false,
-          "columns": ["public_token_hash"]
+          "columns": [
+            "public_token_hash"
+          ]
         }
       },
       "policies": {},
@@ -1004,8 +1052,12 @@
           "name": "payment_merchant_id_merchant_id_fk",
           "tableFrom": "payment",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1013,8 +1065,12 @@
           "name": "payment_checkout_session_id_checkout_session_id_fk",
           "tableFrom": "payment",
           "tableTo": "checkout_session",
-          "columnsFrom": ["checkout_session_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "checkout_session_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -1022,8 +1078,12 @@
           "name": "payment_customer_id_customer_id_fk",
           "tableFrom": "payment",
           "tableTo": "customer",
-          "columnsFrom": ["customer_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "customer_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -1098,8 +1158,12 @@
           "name": "webhook_delivery_endpoint_id_webhook_endpoint_id_fk",
           "tableFrom": "webhook_delivery",
           "tableTo": "webhook_endpoint",
-          "columnsFrom": ["endpoint_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "endpoint_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1174,8 +1238,12 @@
           "name": "webhook_endpoint_merchant_id_merchant_id_fk",
           "tableFrom": "webhook_endpoint",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1250,8 +1318,12 @@
           "name": "refund_request_merchant_id_merchant_id_fk",
           "tableFrom": "refund_request",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1259,8 +1331,12 @@
           "name": "refund_request_payment_id_payment_id_fk",
           "tableFrom": "refund_request",
           "tableTo": "payment",
-          "columnsFrom": ["payment_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "payment_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1370,8 +1446,12 @@
           "name": "audit_event_merchant_id_merchant_id_fk",
           "tableFrom": "audit_event",
           "tableTo": "merchant",
-          "columnsFrom": ["merchant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "merchant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -1387,12 +1467,25 @@
     "public.checkout_session_state": {
       "name": "checkout_session_state",
       "schema": "public",
-      "values": ["draft", "open", "expired", "completed", "cancelled", "failed"]
+      "values": [
+        "draft",
+        "open",
+        "expired",
+        "completed",
+        "cancelled",
+        "failed"
+      ]
     },
     "public.merchant_role": {
       "name": "merchant_role",
       "schema": "public",
-      "values": ["owner", "admin", "operator", "developer", "viewer"]
+      "values": [
+        "owner",
+        "admin",
+        "operator",
+        "developer",
+        "viewer"
+      ]
     },
     "public.payment_state": {
       "name": "payment_state",
@@ -1410,12 +1503,21 @@
     "public.refund_state": {
       "name": "refund_state",
       "schema": "public",
-      "values": ["requested", "approved", "rejected", "executed"]
+      "values": [
+        "requested",
+        "approved",
+        "rejected",
+        "executed"
+      ]
     },
     "public.webhook_delivery_status": {
       "name": "webhook_delivery_status",
       "schema": "public",
-      "values": ["pending", "delivered", "failed"]
+      "values": [
+        "pending",
+        "delivered",
+        "failed"
+      ]
     }
   },
   "schemas": {},

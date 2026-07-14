@@ -74,9 +74,11 @@ export const price = pgTable(
       .defaultNow(),
   },
   (t) => [
-    // Prevent duplicate active prices with identical product, amount, currency.
-    uniqueIndex("price_active_product_currency_amount_unique")
-      .on(t.productId, t.currency, t.unitAmount)
+    // Prevent duplicate active prices with identical product, amount, currency,
+    // and token. Different tokens (e.g. USDC vs USDT) with the same amount are
+    // allowed; only an exact active duplicate is rejected.
+    uniqueIndex("price_active_product_currency_token_amount_unique")
+      .on(t.productId, t.currency, t.tokenSymbol, t.unitAmount)
       .where(sql`"price"."active" = true`),
     index("price_product_idx").on(t.productId),
   ],

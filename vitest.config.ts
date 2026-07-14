@@ -11,6 +11,11 @@ export default defineConfig({
     globalSetup: ["./src/server/test/global-setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["node_modules", ".next", "tests/e2e/**"],
+    // Integration test files share a single test database and use TRUNCATE
+    // CASCADE for isolation. Running them in parallel deadlocks Postgres
+    // (TRUNCATE's AccessExclusiveLock vs concurrent inserts), so files must
+    // run sequentially.
+    fileParallelism: false,
   },
   resolve: {
     alias: {

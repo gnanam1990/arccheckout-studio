@@ -9,7 +9,7 @@ test.describe("Dashboard navigation", () => {
       {
         label: "Products",
         heading: "Products",
-        assertion: /Your product catalogue is empty/i,
+        assertion: /Define products and stablecoin prices for your checkout flows/i,
       },
       {
         label: "Checkouts",

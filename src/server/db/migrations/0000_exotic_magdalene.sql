@@ -194,7 +194,7 @@ ALTER TABLE "refund_request" ADD CONSTRAINT "refund_request_payment_id_payment_i
 ALTER TABLE "audit_event" ADD CONSTRAINT "audit_event_merchant_id_merchant_id_fk" FOREIGN KEY ("merchant_id") REFERENCES "public"."merchant"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 CREATE UNIQUE INDEX "business_profile_merchant_unique" ON "business_profile" USING btree ("merchant_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "merchant_member_merchant_email_unique" ON "merchant_member" USING btree ("merchant_id","email");--> statement-breakpoint
-CREATE UNIQUE INDEX "price_active_product_currency_amount_unique" ON "price" USING btree ("product_id","currency","unit_amount") WHERE "price"."active" = true;--> statement-breakpoint
+CREATE UNIQUE INDEX "price_active_product_currency_token_amount_unique" ON "price" USING btree ("product_id","currency","token_symbol","unit_amount") WHERE "price"."active" = true;--> statement-breakpoint
 CREATE INDEX "price_product_idx" ON "price" USING btree ("product_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "product_merchant_slug_unique" ON "product" USING btree ("merchant_id","slug");--> statement-breakpoint
 CREATE UNIQUE INDEX "customer_merchant_email_unique" ON "customer" USING btree ("merchant_id","email");--> statement-breakpoint

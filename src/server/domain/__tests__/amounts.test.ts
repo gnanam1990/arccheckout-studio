@@ -32,6 +32,18 @@ describe("fromBaseUnits", () => {
     expect(fromBaseUnits(500_000n, 6)).toBe("0.5");
     expect(fromBaseUnits(0n, 6)).toBe("0");
   });
+
+  it("formats high-precision tokens (18 decimals) without trailing zeros", () => {
+    expect(fromBaseUnits(1_000_000_000_000_000_000n, 18)).toBe("1");
+    expect(fromBaseUnits(1_500_000_000_000_000_000n, 18)).toBe("1.5");
+    expect(fromBaseUnits(1_234_567_890_123_456_789n, 18)).toBe("1.234567890123456789");
+  });
+
+  it("round-trips decimal -> base units -> decimal across decimals", () => {
+    expect(fromBaseUnits(toBaseUnits("12.50", 6), 6)).toBe("12.5");
+    expect(fromBaseUnits(toBaseUnits("0.000001", 6), 6)).toBe("0.000001");
+    expect(fromBaseUnits(toBaseUnits("3.14", 18), 18)).toBe("3.14");
+  });
 });
 
 describe("calculateLineTotal", () => {
