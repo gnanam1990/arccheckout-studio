@@ -22,8 +22,14 @@ export const checkoutSession = pgTable(
     merchantId: uuid("merchant_id")
       .notNull()
       .references(() => merchant.id, { onDelete: "cascade" }),
-    // SHA-256 hash of the public checkout token. The raw token is never stored.
+    // SHA-256 hash of the public checkout token. Used for O(1) public lookups
+    // without exposing the raw token in indexes.
     publicTokenHash: text("public_token_hash").notNull().unique(),
+    // The raw public checkout token, stored so the merchant dashboard can
+    // reconstruct the shareable /checkout/[token] URL for an existing session.
+    // Nullable for legacy rows; new sessions always populate it. The capability
+    // URL never reveals database IDs.
+    publicToken: text("public_token").unique(),
     state: checkoutSessionState("state").notNull().default("draft"),
     // Immutable snapshots captured at open time.
     merchantSnapshot: jsonb("merchant_snapshot").notNull(),

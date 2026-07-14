@@ -8,6 +8,13 @@
       "when": 1783952302787,
       "tag": "0000_exotic_magdalene",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783993028727,
+      "tag": "0001_swift_puck",
+      "breakpoints": true
     }
   ]
 }

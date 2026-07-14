@@ -1,4 +1,8 @@
 import type { ProductSort, ProductStatusFilter } from "@/server/repositories/products";
+import type {
+  CheckoutSort,
+  CheckoutStatusFilter,
+} from "@/server/repositories/checkout-sessions";
 
 /** Flatten Next.js searchParams (string | string[] | undefined) to strings. */
 export function flattenSearchParams(
@@ -30,4 +34,33 @@ export function parseSort(value: string | undefined): ProductSort {
 export function parsePage(value: string | undefined): number {
   const n = value ? parseInt(value, 10) : 1;
   return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
+const CHECKOUT_STATUS_VALUES: CheckoutStatusFilter[] = [
+  "all",
+  "draft",
+  "open",
+  "expired",
+  "completed",
+  "cancelled",
+  "failed",
+];
+const CHECKOUT_SORT_VALUES: CheckoutSort[] = [
+  "newest",
+  "oldest",
+  "total-high",
+  "total-low",
+  "expires",
+];
+
+export function parseCheckoutStatus(value: string | undefined): CheckoutStatusFilter {
+  return value && CHECKOUT_STATUS_VALUES.includes(value as CheckoutStatusFilter)
+    ? (value as CheckoutStatusFilter)
+    : "all";
+}
+
+export function parseCheckoutSort(value: string | undefined): CheckoutSort {
+  return value && CHECKOUT_SORT_VALUES.includes(value as CheckoutSort)
+    ? (value as CheckoutSort)
+    : "newest";
 }

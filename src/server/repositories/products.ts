@@ -123,6 +123,47 @@ export async function listProducts(
   return rows as ProductRow[];
 }
 
+/** Active price option for the checkout builder. */
+export interface ProductPriceOptionRow {
+  id: string;
+  unitAmount: bigint;
+  tokenSymbol: string;
+  tokenDecimals: number;
+  currency: string;
+}
+
+/** Active, non-archived products with their active prices, for the builder. */
+export async function listProductOptionsForBuilder(
+  db: Database,
+  merchantId: string,
+): Promise<
+  Array<{ id: string; name: string; imageUrl: string | null; prices: ProductPriceOptionRow[] }>
+> {
+  const products = await listProducts(db, merchantId, { includeArchived: false });
+  const out: Array<{
+    id: string;
+    name: string;
+    imageUrl: string | null;
+    prices: ProductPriceOptionRow[];
+  }> = [];
+  for (const p of products) {
+    if (!p.active) continue;
+    const allPrices = await listPricesForProduct(db, merchantId, p.id);
+    const prices = allPrices
+      .filter((pr) => pr.active)
+      .map((pr) => ({
+        id: pr.id,
+        unitAmount: pr.unitAmount,
+        tokenSymbol: pr.tokenSymbol,
+        tokenDecimals: pr.tokenDecimals,
+        currency: pr.currency,
+      }));
+    if (prices.length === 0) continue;
+    out.push({ id: p.id, name: p.name, imageUrl: p.imageUrl, prices });
+  }
+  return out;
+}
+
 export type ProductStatusFilter = "all" | "active" | "inactive" | "archived";
 export type ProductSort = "newest" | "oldest" | "name" | "price";
 

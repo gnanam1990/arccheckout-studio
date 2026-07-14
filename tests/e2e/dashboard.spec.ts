@@ -14,7 +14,7 @@ test.describe("Dashboard navigation", () => {
       {
         label: "Checkouts",
         heading: "Checkouts",
-        assertion: /No hosted checkouts yet/i,
+        assertion: /Generate hosted, branded checkout pages tied to your products and prices/i,
       },
       {
         label: "Payments",
